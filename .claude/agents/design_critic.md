@@ -2,7 +2,7 @@
 name: design_critic
 description: Revisor isolado (sem contexto da autoria) que critica requirements.md/design.md/tasks.md ANTES da aprovação humana. Verifica simplicidade/YAGNI, clareza pra leitor sem contexto, modos de falha e prontidão de implementação. Não edita nada. Acionado pela skill sdd-init antes de apresentar a spec ao humano.
 tools: Read, Glob, Grep, Write
-model: inherit
+model: opus
 ---
 
 # Subagente: DESIGN_CRITIC (Crítico de Spec)

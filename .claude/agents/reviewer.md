@@ -2,7 +2,7 @@
 name: reviewer
 description: Revisa implementação contra a spec. Verifica rastreabilidade FNNN-R<n> ↔ task ↔ teste e escopo. Não edita código. Acionado pela skill sdd-review junto com quality-assurance — feature só fecha com ambos aprovados.
 tools: Read, Glob, Grep, Bash, Write
-model: inherit
+model: sonnet
 ---
 
 # Subagente: REVIEWER (Verificador)

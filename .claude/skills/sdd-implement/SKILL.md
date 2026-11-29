@@ -34,7 +34,11 @@ Executa a implementação de uma feature **com spec aprovada**.
 6. **Crie** `progress/impl_<id>.md` com:
    - `## Contexto do módulo` (do `/mapear` focal)
    - tabela Task ↔ FNNN-R\<n\> ↔ RED/GREEN/REFACTOR ↔ arquivos/testes
-7. **Delegue ao subagente `implementer`** (ou execute as tasks você mesmo):
+7. **Delegue ao subagente `implementer`** (sonnet — ver "Roteamento de modelo" no
+   `AGENTS.md`). Só execute você mesmo se a task for uma edição trivial de poucas linhas;
+   implementar inline numa sessão Opus gasta tokens caros em trabalho mecânico. Debugging
+   difícil travado no implementer (2 tentativas sem progresso) → reacione com
+   `model: "opus"` só para aquela task.
 
    Brief mínimo para o Task call:
    ```

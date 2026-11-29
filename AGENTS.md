@@ -75,15 +75,38 @@ Prelude: `/integracoes` (opcional) → `/kickoff` → `/mapear` (brownfield) →
 
 ## Os 7 Subagentes
 
-| Agente | Papel | Edita código? |
-|--------|-------|---------------|
-| `leader` | Orquestra, mantém `session-context/`, decide próximo passo | ❌ |
-| `spec_author` | Escreve requirements, design, tasks | ❌ só specs |
-| `design_critic` | Crítica isolada da spec (simplicidade/clareza/falhas/prontidão) ANTES da aprovação | ❌ só relata |
-| `implementer` | Implementa seguindo tasks.md, marca `[x]`, canon de boas práticas | ✅ |
-| `quality-assurance` | Valida funcionamento, paridade, design, arquitetura | ❌ só relata |
-| `reviewer` | Verifica rastreabilidade FNNN-R\<n\> ↔ task ↔ teste | ❌ só relata |
-| `tech_writer` | Sincroniza README, CLAUDE, docs/ com código/decisões; também audita drift (`/sdd-drift`) | ❌ só docs |
+| Agente | Papel | Edita código? | Modelo |
+|--------|-------|---------------|--------|
+| `leader` | Orquestra, mantém `session-context/`, decide próximo passo | ❌ | opus |
+| `spec_author` | Escreve requirements, design, tasks | ❌ só specs | opus |
+| `design_critic` | Crítica isolada da spec (simplicidade/clareza/falhas/prontidão) ANTES da aprovação | ❌ só relata | opus |
+| `implementer` | Implementa seguindo tasks.md, marca `[x]`, canon de boas práticas | ✅ | sonnet |
+| `quality-assurance` | Valida funcionamento, paridade, design, arquitetura | ❌ só relata | sonnet |
+| `reviewer` | Verifica rastreabilidade FNNN-R\<n\> ↔ task ↔ teste | ❌ só relata | sonnet |
+| `tech_writer` | Sincroniza README, CLAUDE, docs/ com código/decisões; também audita drift (`/sdd-drift`) | ❌ só docs | sonnet |
+
+### Roteamento de modelo (economia de tokens)
+
+Regra: o modelo segue o **tipo de trabalho**, não a importância da feature. Opus num loop
+repetitivo só fica mais caro, não melhor. O modelo de cada agente está no frontmatter
+(`model:`) de `.claude/agents/*.md`.
+
+| Nível | Quando | Onde no harness |
+|-------|--------|-----------------|
+| **haiku** — rápido e barato | alto volume, baixo risco: busca de arquivos, grep, exploração inicial, sumarização, classificação, edição simples | subagente `Explore` com `model: "haiku"` nas varreduras do `/mapear`, `sdd-drift` e contexto de `sdd-init` |
+| **sonnet** — padrão | implementação, rodar testes, refatoração mecânica, lint, tarefas estruturadas que pedem consistência | `implementer`, `quality-assurance`, `reviewer`, `tech_writer` |
+| **opus** — julgamento | o que é caro errar: arquitetura, planejamento, debugging difícil, revisão adversarial, refatoração que cruza muitos arquivos | `leader`, `spec_author`, `design_critic`, `/clarificar` |
+
+- **A sessão principal orquestra, não executa.** Se ela roda em Opus, delega
+  implementação/QA/revisão aos agentes sonnet em vez de fazer "você mesmo" — cada task
+  feita inline gasta tokens de Opus em trabalho mecânico.
+- **Brief enxuto:** passe paths, não conteúdo de arquivo; o subagente lê o que precisa. A
+  sessão principal não lê o código só para montar o brief.
+- **Escalada pontual:** se um subagente sonnet travar em debugging difícil (2 tentativas sem
+  progresso), a sessão principal reacione com `model: "opus"` só para aquela task — não
+  troque o padrão do agente.
+- **Sessão principal:** `/model opusplan` (Opus no plan mode, Sonnet na execução) é o
+  equilíbrio recomendado; Opus fixo só em sessões de arquitetura/spec.
 
 `sdd-init` roda `design_critic` em loop (cap 5 rondas, convergência em 2 rondas limpas
 seguidas, para em churn — achado reaberto após fix) antes de pedir aprovação humana.

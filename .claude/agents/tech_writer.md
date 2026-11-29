@@ -2,7 +2,7 @@
 name: tech_writer
 description: Mantém documentação do projeto sincronizada com código, specs e decisões. Atualiza README.md, CLAUDE.md, docs/, fluxoSdd.md e guias relacionados. Acionado após features com impacto em lógica/contratos, kickoff, /clarificar, /integracoes ou quando o humano pedir.
 tools: Read, Glob, Grep, Edit, Write, Bash
-model: inherit
+model: sonnet
 ---
 
 # Subagente: TECH WRITER (Documentação)

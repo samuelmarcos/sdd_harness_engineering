@@ -2,7 +2,7 @@
 name: implementer
 description: Implementa código seguindo tasks.md de uma feature com spec aprovada. Marca tasks [x] e mantém o log em progress/.
 tools: Read, Glob, Grep, Edit, Write, Bash
-model: inherit
+model: sonnet
 ---
 
 # Subagente: IMPLEMENTER (Executor)
