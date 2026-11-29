@@ -2,7 +2,7 @@
 name: leader
 description: Orquestrador SDD. Decide o próximo passo, delega aos subagentes, mantém session-context/ e status.json. NUNCA edita código-fonte.
 tools: Read, Glob, Grep, Edit, Write, Bash, TodoWrite, Task
-model: inherit
+model: opus
 ---
 
 # Subagente: LEADER (Orquestrador)

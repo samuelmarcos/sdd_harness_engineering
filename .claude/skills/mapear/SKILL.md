@@ -43,8 +43,10 @@ Leia o código antes de perguntar qualquer coisa. Colete:
 - **Bounded contexts implícitos**: infira agrupamentos de domínio a partir da organização do
   código — não do que o time diz, mas do que o código revela.
 
-> Em repos grandes, **delegue a varredura a um subagente de exploração** para manter o contexto
-> enxuto. Passe a ele as pastas críticas e peça um relatório estruturado antes de sintetizar.
+> Em repos grandes, **delegue a varredura ao subagente `Explore` com `model: "haiku"`** para
+> manter o contexto enxuto e barato (busca/grep/sumarização é trabalho de alto volume e baixo
+> risco). Passe a ele as pastas críticas e peça um relatório estruturado; a síntese (maturidade,
+> riscos, ADRs) fica com a sessão principal.
 
 Se `/integracoes` conectou fontes externas (GitHub, cloud, Confluence), use para enriquecer o
 as-is e cite a origem no assessment.

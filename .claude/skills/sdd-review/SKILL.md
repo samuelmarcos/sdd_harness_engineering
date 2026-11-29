@@ -50,7 +50,9 @@ Transições aplicadas por `review record`:
 
 ## Passos
 
-1. **Leia** `requirements.md`, `tasks.md`, `progress/impl_<id>.md`, `design.md` e o código.
+1. **Leia** só o necessário para o brief: `tasks.md` e a lista de arquivos de
+   `progress/impl_<id>.md`. Não leia o código nem a spec inteira — `quality-assurance` e
+   `reviewer` (sonnet) leem o que precisam pelos paths.
 
 2. **Acione o agente `quality-assurance`** (fluxo automático acima):
 

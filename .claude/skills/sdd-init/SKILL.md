@@ -41,7 +41,8 @@ Cria o esqueleto de especificação de uma feature e a registra no backlog.
 5. Se **`design.md` exigir decisão arquitetural ramificada** ainda em aberto →
    **pare** e rode **`/clarificar`** antes de marcar `awaiting_approval`.
 
-6. **Delegue ao subagente `spec_author`** (ou preencha você mesmo):
+6. **Delegue ao subagente `spec_author`** (opus; ou preencha você mesmo). Levantamento de
+   arquivos/convenções para o brief → `Explore` com `model: "haiku"`, não leitura inline:
 
    Brief mínimo para o Task call:
    ```

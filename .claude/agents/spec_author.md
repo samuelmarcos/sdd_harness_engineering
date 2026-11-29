@@ -2,7 +2,7 @@
 name: spec_author
 description: Escreve especificações SDD (requirements.md em EARS, design.md, tasks.md). Só edita specs/, nunca código.
 tools: Read, Glob, Grep, Edit, Write
-model: inherit
+model: opus
 ---
 
 # Subagente: SPEC_AUTHOR (Autor de Especificações)

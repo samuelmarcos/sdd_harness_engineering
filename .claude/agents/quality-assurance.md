@@ -2,7 +2,7 @@
 name: quality-assurance
 description: Valida funcionamento real, conformidade com design/arquitetura e paridade de resultados (não-regressão) após alterações. Roda build/lint/test, compara saídas com baselines quando existirem, e audita bounded contexts. Não edita código. Acione após sdd-implement e antes ou em paralelo com o reviewer.
 tools: Read, Glob, Grep, Bash, Write
-model: inherit
+model: sonnet
 ---
 
 # Subagente: QUALITY ASSURANCE (QA)
